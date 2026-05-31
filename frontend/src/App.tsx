@@ -10,6 +10,7 @@ function App() {
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
   useEffect(() => {
     loadUsers();
@@ -31,8 +32,12 @@ function App() {
 
   const handleCreateUser = async (name: string, email: string) => {
     try {
+      setError(null);
+      setSuccess(null);
       const newUser = await userApi.create({ name, email });
       setUsers([...users, newUser]);
+      setSuccess(`User "${name}" created successfully!`);
+      setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
       setError('Failed to create user');
       console.error(err);
@@ -43,9 +48,13 @@ function App() {
     if (!editingUser) return;
 
     try {
+      setError(null);
+      setSuccess(null);
       const updatedUser = await userApi.update(editingUser.id, { name, email });
       setUsers(users.map(u => u.id === updatedUser.id ? updatedUser : u));
       setEditingUser(null);
+      setSuccess(`User "${name}" updated successfully!`);
+      setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
       setError('Failed to update user');
       console.error(err);
@@ -53,11 +62,16 @@ function App() {
   };
 
   const handleDeleteUser = async (id: string) => {
+    const userToDelete = users.find(u => u.id === id);
     if (!confirm('Are you sure you want to delete this user?')) return;
 
     try {
+      setError(null);
+      setSuccess(null);
       await userApi.delete(id);
       setUsers(users.filter(u => u.id !== id));
+      setSuccess(`User "${userToDelete?.name}" deleted successfully!`);
+      setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
       setError('Failed to delete user');
       console.error(err);
@@ -83,6 +97,13 @@ function App() {
           <div className="error-message">
             {error}
             <button onClick={() => setError(null)} className="close-btn">×</button>
+          </div>
+        )}
+
+        {success && (
+          <div className="success-message">
+            {success}
+            <button onClick={() => setSuccess(null)} className="close-btn">×</button>
           </div>
         )}
 

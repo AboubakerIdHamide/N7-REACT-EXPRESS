@@ -48,6 +48,27 @@
   padding: 0 0.5rem;
 }
 
+.success-message {
+  background: #efe;
+  border: 1px solid #cfc;
+  color: #2a7f2a;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.success-message .close-btn {
+  background: none;
+  border: none;
+  color: #2a7f2a;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+}
+
 .loading {
   text-align: center;
   padding: 2rem;
