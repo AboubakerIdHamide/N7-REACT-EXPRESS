@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import UserList from './components/UserList';
 import UserForm from './components/UserForm';
-import { User } from './types/user';
+import type { User } from './types/user';
 import { userApi } from './services/api';
 import './App.css';
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { User } from '../types/user';
+import type { User } from '../types/user';
 
 interface UserFormProps {
   onSubmit: (name: string, email: string) => void;

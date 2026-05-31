@@ -1,4 +1,4 @@
-import { User, CreateUserDto, UpdateUserDto } from '../types/user';
+import type { User, CreateUserDto, UpdateUserDto } from '../types/user';
 
 const API_BASE_URL = 'http://localhost:3001/api';
 
