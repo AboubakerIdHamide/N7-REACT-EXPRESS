@@ -1,0 +1,12 @@
+# Database files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Claude Code
+.claude
+
+# OS files
+.DS_Store
+Thumbs.db
